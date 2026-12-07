@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TravailSession")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+abec9eeae2442eaf2dd884ea1814fbb343eb36a8")]
 [assembly: System.Reflection.AssemblyProductAttribute("TravailSession")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TravailSession")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

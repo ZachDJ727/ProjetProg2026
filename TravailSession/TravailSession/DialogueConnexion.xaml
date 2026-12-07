@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="TravailSession.DialogueConnexion"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:TravailSession"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="8">
+        <ComboBox
+            x:Name="cmbxRole"
+            HorizontalAlignment="Stretch"
+            Header="Type de compte"
+            SelectionChanged="cmbxRole_SelectionChanged">
+            <x:String>Adhérent</x:String>
+            <x:String>Administrateur</x:String>
+        </ComboBox>
+        <TextBox
+            x:Name="tbxNumero"
+            HorizontalAlignment="Stretch"
+            Header="Numéro d’identification"
+            PlaceholderText="AT-2003-152" />
+        <TextBlock
+            x:Name="txtErreurNumero"
+            Foreground="Red"
+            TextWrapping="Wrap" />
+        <StackPanel
+            x:Name="spAdmin"
+            Spacing="6"
+            Visibility="Collapsed">
+            <TextBox
+                x:Name="tbxUtilisateur"
+                HorizontalAlignment="Stretch"
+                Header="Nom d’utilisateur" />
+            <TextBlock
+                x:Name="txtErreurUtilisateur"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+            <PasswordBox
+                x:Name="pwdbxMotDePasse"
+                HorizontalAlignment="Stretch"
+                Header="Mot de passe" />
+            <TextBlock
+                x:Name="txtErreurMotDePasse"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+        </StackPanel>
+        <TextBlock
+            x:Name="txtErreur"
+            Foreground="Red"
+            TextWrapping="Wrap" />
+    </StackPanel>
+</Page>

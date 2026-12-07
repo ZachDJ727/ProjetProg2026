@@ -52,6 +52,10 @@
           "framework": "net10.0-windows10.0.26100",
           "targetAlias": "net10.0-windows10.0.26100.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.2.0, )"
+            },
             "Microsoft.Windows.SDK.BuildTools": {
               "target": "Package",
               "version": "[*, )"
@@ -63,6 +67,10 @@
             "Microsoft.WindowsAppSDK": {
               "target": "Package",
               "version": "[*, )"
+            },
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[26.10.0, )"
             }
           },
           "imports": [

@@ -5,6 +5,45 @@
     <None Update="App.xaml">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Pages\PageActivites.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageSeance.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageDetailsSeance.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageDetailsActivite.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageActivite.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageAdherent.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageDetailsAdherent.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageExporter.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageStatistiques.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageAjoutAdministrateur.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageCategories.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\PageAdherents.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="DialogueConnexion.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <None Update="MainPage.xaml">
       <SubType>Designer</SubType>
     </None>

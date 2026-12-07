@@ -12,23 +12,86 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-
-        <TitleBar x:Name="AppTitleBar" Title="TravailSession">
-            <TitleBar.IconSource>
-                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
-            </TitleBar.IconSource>
-        </TitleBar>
-
-        <!--
-            The Frame hosts pages for your application content. Add your UI to
-            MainPage.xaml rather than here so you can use Page features such as
-            navigation events and the Loaded lifecycle.
-        -->
-        <Frame x:Name="RootFrame" Grid.Row="1" />
+    <Grid RowDefinitions="Auto,*">
+        <Grid
+            Padding="16,10"
+            Background="#0B4645"
+            ColumnDefinitions="*,Auto">
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="21"
+                FontWeight="SemiBold"
+                Foreground="White"
+                Text="Centre de loisirs" />
+            <StackPanel
+                Grid.Column="1"
+                Orientation="Horizontal"
+                Spacing="10">
+                <TextBlock
+                    x:Name="txtSession"
+                    VerticalAlignment="Center"
+                    Foreground="White" />
+                <Button
+                    x:Name="btnConnexion"
+                    Background="White"
+                    Click="btnConnexion_Click"
+                    Content="Connexion"
+                    Foreground="#0B4645" />
+                <Button
+                    x:Name="btnDeconnexion"
+                    Background="White"
+                    Click="btnDeconnexion_Click"
+                    Content="Déconnexion"
+                    Foreground="#0B4645"
+                    Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+        <NavigationView
+            x:Name="navView"
+            Grid.Row="1"
+            BackRequested="navView_BackRequested"
+            IsBackButtonVisible="Visible"
+            IsSettingsVisible="False"
+            ItemInvoked="navView_ItemInvoked"
+            PaneDisplayMode="Left">
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    x:Name="iActivites"
+                    Content="Activités"
+                    Icon="Calendar"
+                    Tag="activites" />
+                <NavigationViewItem
+                    x:Name="iAdherents"
+                    Content="Adhérents"
+                    Icon="People"
+                    Tag="adherents"
+                    Visibility="Collapsed" />
+                <NavigationViewItem
+                    x:Name="iCategories"
+                    Content="Catégories"
+                    Icon="Folder"
+                    Tag="categories"
+                    Visibility="Collapsed" />
+                <NavigationViewItem
+                    x:Name="iAdmin"
+                    Content="Ajouter un administrateur"
+                    Icon="Add"
+                    Tag="admin"
+                    Visibility="Collapsed" />
+                <NavigationViewItem
+                    x:Name="iStats"
+                    Content="Statistiques"
+                    Icon="View"
+                    Tag="stats"
+                    Visibility="Collapsed" />
+                <NavigationViewItem
+                    x:Name="iExporter"
+                    Content="Exporter en CSV"
+                    Icon="Save"
+                    Tag="exporter"
+                    Visibility="Collapsed" />
+            </NavigationView.MenuItems>
+            <Frame x:Name="mainFrame" Navigated="mainFrame_Navigated" />
+        </NavigationView>
     </Grid>
 </Window>
