@@ -8,5 +8,10 @@ namespace TravailSession.Classes
     {
         public int Id { get; set; }
         public string Nom { get; set; }
+
+        public override string ToString()
+        {
+            return Nom;
+        }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using System.Text;
 
@@ -9,6 +10,8 @@ namespace TravailSession.Classes
     class SingletonBD
     {
         private string connectionString;
+        private ObservableCollection<Categorie> listeCategories;
+
         private static SingletonBD instance = null;
 
         public string Administrateur { get; private set; }
@@ -19,6 +22,7 @@ namespace TravailSession.Classes
         private SingletonBD()
         {
             connectionString = "Server=cours.cegep3r.info;Port=3306;Database=a2026_420335-345ri_eq17;Uid=2189750;Pwd=2189750;";
+            listeCategories = new ObservableCollection<Categorie>();
         }
 
         public static SingletonBD getInstance()
@@ -27,6 +31,8 @@ namespace TravailSession.Classes
                 instance = new SingletonBD();
             return instance;
         }
+
+        public ObservableCollection<Categorie> ListeCategories => listeCategories;
 
         public void deconnecter()
         {
@@ -78,7 +84,149 @@ namespace TravailSession.Classes
             return true;
         }
 
+        // Catégories
+        public async Task chargerCategories()
+        {
+            if (!EstAdmin)
+                return;
 
+            List<Categorie> tempListe = new List<Categorie>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM categorie ORDER BY nom";
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                Categorie categorie = new Categorie
+                {
+                    Id = r.GetInt32("id_categorie"),
+                    Nom = r.GetString("nom")
+                };
+                tempListe.Add(categorie);
+            }
+
+            listeCategories.Clear();
+            foreach (Categorie categorie in tempListe)
+            {
+                listeCategories.Add(categorie);
+            }
+        }
+
+        public async Task<int> verifierDoublonCategorie(string nom, int id)
+        {
+            if (!EstAdmin)
+                return 0;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT COUNT(*) FROM categorie WHERE nom = @nom AND id_categorie <> @id";
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@id", id);
+
+            await con.OpenAsync();
+            var res = await commande.ExecuteScalarAsync();
+
+            if (res is not null)
+                return Convert.ToInt32(res);
+            else
+                return 0;
+        }
+
+        public async Task<int> verifierUtilisationCategorie(int id)
+        {
+            if (!EstAdmin)
+                return 0;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT COUNT(*) FROM activite WHERE id_categorie = @id";
+            commande.Parameters.AddWithValue("@id", id);
+
+            await con.OpenAsync();
+            var res = await commande.ExecuteScalarAsync();
+
+            if (res is not null)
+                return Convert.ToInt32(res);
+            else
+                return 0;
+        }
+
+        public async Task<bool> ajouterCategorie(string nom)
+        {
+            if (!EstAdmin)
+                return false;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "INSERT INTO categorie (nom) VALUES (@nom)";
+            commande.Parameters.AddWithValue("@nom", nom);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                int id = Convert.ToInt32(commande.LastInsertedId);
+                Categorie categorie = new Categorie { Id = id, Nom = nom };
+                listeCategories.Add(categorie);
+            }
+            return i > 0;
+        }
+
+        public async Task<bool> modifierCategorie(int id, string nom)
+        {
+            if (!EstAdmin)
+                return false;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "UPDATE categorie SET nom = @nom WHERE id_categorie = @id";
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@id", id);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Categorie categorie = listeCategories.FirstOrDefault(x => x.Id == id);
+                if (categorie != null)
+                {
+                    int index = listeCategories.IndexOf(categorie);
+                    listeCategories[index] = new Categorie { Id = id, Nom = nom };
+                }
+            }
+            return i > 0;
+        }
+
+        public async Task<bool> supprimerCategorie(int id)
+        {
+            if (!EstAdmin)
+                return false;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "DELETE FROM categorie WHERE id_categorie = @id";
+            commande.Parameters.AddWithValue("@id", id);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Categorie categorie = listeCategories.FirstOrDefault(x => x.Id == id);
+                if (categorie != null)
+                {
+                    listeCategories.Remove(categorie);
+                }
+            }
+            return i > 0;
+        }
 
 
 

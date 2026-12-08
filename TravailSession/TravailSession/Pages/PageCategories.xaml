@@ -8,11 +8,83 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-        <TextBlock
-            Margin="20"
-            FontSize="28"
-            FontWeight="Bold"
-            Text="Catégories" />
-    </Grid>
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="8">
+            <TextBlock
+                x:Name="txtTitre"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="Catégories"
+                TextWrapping="Wrap" />
+
+            <TextBox
+                x:Name="tbxNom"
+                HorizontalAlignment="Stretch"
+                Header="Nom de la catégorie"
+                MaxLength="100" />
+            <TextBlock
+                x:Name="txtErreurNom"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="8"
+                RowDefinitions="Auto,Auto"
+                RowSpacing="8">
+                <Button
+                    x:Name="btnAjouter"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    HorizontalAlignment="Stretch"
+                    Background="#08675F"
+                    Click="btnAjouter_Click"
+                    Content="Ajouter"
+                    Foreground="White" />
+                <Button
+                    x:Name="btnModifier"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    Click="btnModifier_Click"
+                    Content="Modifier" />
+                <Button
+                    x:Name="btnSupprimer"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    HorizontalAlignment="Stretch"
+                    Click="btnSupprimer_Click"
+                    Content="Supprimer" />
+                <Button
+                    x:Name="btnEffacer"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    Click="btnEffacer_Click"
+                    Content="Effacer" />
+            </Grid>
+            <TextBlock
+                x:Name="txtErreur"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+            <TextBlock x:Name="txtSucces" TextWrapping="Wrap" />
+            <TextBlock
+                Margin="0,10,0,0"
+                FontSize="20"
+                FontWeight="SemiBold"
+                Text="Catégories enregistrées" />
+            <TextBlock Text="Sélectionnez une catégorie pour la modifier ou la supprimer." TextWrapping="Wrap" />
+            <ProgressRing
+                x:Name="prChargement"
+                Width="40"
+                Height="40"
+                IsActive="False"
+                Visibility="Collapsed" />
+
+            <ListView
+                x:Name="lvCategories"
+                Height="350"
+                SelectionChanged="lvCategories_SelectionChanged" />
+        </StackPanel>
+    </ScrollViewer>
 </Page>

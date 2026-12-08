@@ -226,7 +226,7 @@ namespace TravailSession.TravailSession_XamlTypeInfo
         
         private void InitTypeTables()
         {
-            _typeNameTable = new string[54];
+            _typeNameTable = new string[56];
             _typeNameTable[0] = "Microsoft.UI.Xaml.Controls.XamlControlsResources";
             _typeNameTable[1] = "Microsoft.UI.Xaml.ResourceDictionary";
             _typeNameTable[2] = "Object";
@@ -271,18 +271,20 @@ namespace TravailSession.TravailSession_XamlTypeInfo
             _typeNameTable[41] = "TravailSession.Pages.PageAdherent";
             _typeNameTable[42] = "TravailSession.Pages.PageAdherents";
             _typeNameTable[43] = "TravailSession.Pages.PageAjoutAdministrateur";
-            _typeNameTable[44] = "TravailSession.Pages.PageCategories";
-            _typeNameTable[45] = "TravailSession.Pages.PageDetailsActivite";
-            _typeNameTable[46] = "TravailSession.Pages.PageDetailsAdherent";
-            _typeNameTable[47] = "TravailSession.Pages.PageDetailsSeance";
-            _typeNameTable[48] = "TravailSession.Pages.PageExporter";
-            _typeNameTable[49] = "TravailSession.Pages.PageSeance";
-            _typeNameTable[50] = "TravailSession.Pages.PageStatistiques";
-            _typeNameTable[51] = "Microsoft.UI.Xaml.Controls.TreeViewNode";
-            _typeNameTable[52] = "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>";
-            _typeNameTable[53] = "Int32";
+            _typeNameTable[44] = "Microsoft.UI.Xaml.Controls.ProgressRing";
+            _typeNameTable[45] = "Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings";
+            _typeNameTable[46] = "TravailSession.Pages.PageCategories";
+            _typeNameTable[47] = "TravailSession.Pages.PageDetailsActivite";
+            _typeNameTable[48] = "TravailSession.Pages.PageDetailsAdherent";
+            _typeNameTable[49] = "TravailSession.Pages.PageDetailsSeance";
+            _typeNameTable[50] = "TravailSession.Pages.PageExporter";
+            _typeNameTable[51] = "TravailSession.Pages.PageSeance";
+            _typeNameTable[52] = "TravailSession.Pages.PageStatistiques";
+            _typeNameTable[53] = "Microsoft.UI.Xaml.Controls.TreeViewNode";
+            _typeNameTable[54] = "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>";
+            _typeNameTable[55] = "Int32";
 
-            _typeTable = new global::System.Type[54];
+            _typeTable = new global::System.Type[56];
             _typeTable[0] = typeof(global::Microsoft.UI.Xaml.Controls.XamlControlsResources);
             _typeTable[1] = typeof(global::Microsoft.UI.Xaml.ResourceDictionary);
             _typeTable[2] = typeof(global::System.Object);
@@ -327,16 +329,18 @@ namespace TravailSession.TravailSession_XamlTypeInfo
             _typeTable[41] = typeof(global::TravailSession.Pages.PageAdherent);
             _typeTable[42] = typeof(global::TravailSession.Pages.PageAdherents);
             _typeTable[43] = typeof(global::TravailSession.Pages.PageAjoutAdministrateur);
-            _typeTable[44] = typeof(global::TravailSession.Pages.PageCategories);
-            _typeTable[45] = typeof(global::TravailSession.Pages.PageDetailsActivite);
-            _typeTable[46] = typeof(global::TravailSession.Pages.PageDetailsAdherent);
-            _typeTable[47] = typeof(global::TravailSession.Pages.PageDetailsSeance);
-            _typeTable[48] = typeof(global::TravailSession.Pages.PageExporter);
-            _typeTable[49] = typeof(global::TravailSession.Pages.PageSeance);
-            _typeTable[50] = typeof(global::TravailSession.Pages.PageStatistiques);
-            _typeTable[51] = typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode);
-            _typeTable[52] = typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>);
-            _typeTable[53] = typeof(global::System.Int32);
+            _typeTable[44] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressRing);
+            _typeTable[45] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings);
+            _typeTable[46] = typeof(global::TravailSession.Pages.PageCategories);
+            _typeTable[47] = typeof(global::TravailSession.Pages.PageDetailsActivite);
+            _typeTable[48] = typeof(global::TravailSession.Pages.PageDetailsAdherent);
+            _typeTable[49] = typeof(global::TravailSession.Pages.PageDetailsSeance);
+            _typeTable[50] = typeof(global::TravailSession.Pages.PageExporter);
+            _typeTable[51] = typeof(global::TravailSession.Pages.PageSeance);
+            _typeTable[52] = typeof(global::TravailSession.Pages.PageStatistiques);
+            _typeTable[53] = typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode);
+            _typeTable[54] = typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>);
+            _typeTable[55] = typeof(global::System.Int32);
         }
 
         private int LookupTypeIndexByName(string typeName)
@@ -385,14 +389,15 @@ namespace TravailSession.TravailSession_XamlTypeInfo
         private object Activate_41_PageAdherent() { return new global::TravailSession.Pages.PageAdherent(); }
         private object Activate_42_PageAdherents() { return new global::TravailSession.Pages.PageAdherents(); }
         private object Activate_43_PageAjoutAdministrateur() { return new global::TravailSession.Pages.PageAjoutAdministrateur(); }
-        private object Activate_44_PageCategories() { return new global::TravailSession.Pages.PageCategories(); }
-        private object Activate_45_PageDetailsActivite() { return new global::TravailSession.Pages.PageDetailsActivite(); }
-        private object Activate_46_PageDetailsAdherent() { return new global::TravailSession.Pages.PageDetailsAdherent(); }
-        private object Activate_47_PageDetailsSeance() { return new global::TravailSession.Pages.PageDetailsSeance(); }
-        private object Activate_48_PageExporter() { return new global::TravailSession.Pages.PageExporter(); }
-        private object Activate_49_PageSeance() { return new global::TravailSession.Pages.PageSeance(); }
-        private object Activate_50_PageStatistiques() { return new global::TravailSession.Pages.PageStatistiques(); }
-        private object Activate_51_TreeViewNode() { return new global::Microsoft.UI.Xaml.Controls.TreeViewNode(); }
+        private object Activate_44_ProgressRing() { return new global::Microsoft.UI.Xaml.Controls.ProgressRing(); }
+        private object Activate_46_PageCategories() { return new global::TravailSession.Pages.PageCategories(); }
+        private object Activate_47_PageDetailsActivite() { return new global::TravailSession.Pages.PageDetailsActivite(); }
+        private object Activate_48_PageDetailsAdherent() { return new global::TravailSession.Pages.PageDetailsAdherent(); }
+        private object Activate_49_PageDetailsSeance() { return new global::TravailSession.Pages.PageDetailsSeance(); }
+        private object Activate_50_PageExporter() { return new global::TravailSession.Pages.PageExporter(); }
+        private object Activate_51_PageSeance() { return new global::TravailSession.Pages.PageSeance(); }
+        private object Activate_52_PageStatistiques() { return new global::TravailSession.Pages.PageStatistiques(); }
+        private object Activate_53_TreeViewNode() { return new global::Microsoft.UI.Xaml.Controls.TreeViewNode(); }
         private void StaticInitializer_0_XamlControlsResources() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.XamlControlsResources).TypeHandle);
         private void StaticInitializer_4_DialogueConnexion() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.DialogueConnexion).TypeHandle);
         private void StaticInitializer_7_MainPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.MainPage).TypeHandle);
@@ -418,15 +423,17 @@ namespace TravailSession.TravailSession_XamlTypeInfo
         private void StaticInitializer_41_PageAdherent() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageAdherent).TypeHandle);
         private void StaticInitializer_42_PageAdherents() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageAdherents).TypeHandle);
         private void StaticInitializer_43_PageAjoutAdministrateur() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageAjoutAdministrateur).TypeHandle);
-        private void StaticInitializer_44_PageCategories() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageCategories).TypeHandle);
-        private void StaticInitializer_45_PageDetailsActivite() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageDetailsActivite).TypeHandle);
-        private void StaticInitializer_46_PageDetailsAdherent() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageDetailsAdherent).TypeHandle);
-        private void StaticInitializer_47_PageDetailsSeance() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageDetailsSeance).TypeHandle);
-        private void StaticInitializer_48_PageExporter() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageExporter).TypeHandle);
-        private void StaticInitializer_49_PageSeance() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageSeance).TypeHandle);
-        private void StaticInitializer_50_PageStatistiques() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageStatistiques).TypeHandle);
-        private void StaticInitializer_51_TreeViewNode() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode).TypeHandle);
-        private void StaticInitializer_52_IList() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>).TypeHandle);
+        private void StaticInitializer_44_ProgressRing() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressRing).TypeHandle);
+        private void StaticInitializer_45_ProgressRingTemplateSettings() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings).TypeHandle);
+        private void StaticInitializer_46_PageCategories() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageCategories).TypeHandle);
+        private void StaticInitializer_47_PageDetailsActivite() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageDetailsActivite).TypeHandle);
+        private void StaticInitializer_48_PageDetailsAdherent() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageDetailsAdherent).TypeHandle);
+        private void StaticInitializer_49_PageDetailsSeance() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageDetailsSeance).TypeHandle);
+        private void StaticInitializer_50_PageExporter() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageExporter).TypeHandle);
+        private void StaticInitializer_51_PageSeance() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageSeance).TypeHandle);
+        private void StaticInitializer_52_PageStatistiques() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::TravailSession.Pages.PageStatistiques).TypeHandle);
+        private void StaticInitializer_53_TreeViewNode() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode).TypeHandle);
+        private void StaticInitializer_54_IList() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>).TypeHandle);
         private void MapAdd_0_XamlControlsResources(object instance, object key, object item)
         {
             var collection = (global::System.Collections.Generic.IDictionary<global::System.Object, global::System.Object>)instance;
@@ -440,7 +447,7 @@ namespace TravailSession.TravailSession_XamlTypeInfo
             var newItem = (global::System.Object)item;
             collection.Add(newItem);
         }
-        private void VectorAdd_52_IList(object instance, object item)
+        private void VectorAdd_54_IList(object instance, object item)
         {
             var collection = (global::System.Collections.Generic.ICollection<global::Microsoft.UI.Xaml.Controls.TreeViewNode>)instance;
             var newItem = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)item;
@@ -777,66 +784,86 @@ namespace TravailSession.TravailSession_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 44:   //  TravailSession.Pages.PageCategories
-                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_44_PageCategories;
-                userType.StaticInitializer = StaticInitializer_44_PageCategories;
-                userType.SetIsLocalType();
+            case 44:   //  Microsoft.UI.Xaml.Controls.ProgressRing
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Control"));
+                userType.Activator = Activate_44_ProgressRing;
+                userType.StaticInitializer = StaticInitializer_44_ProgressRing;
+                userType.AddMemberName("IsActive");
+                userType.AddMemberName("IsIndeterminate");
+                userType.AddMemberName("Maximum");
+                userType.AddMemberName("Minimum");
+                userType.AddMemberName("TemplateSettings");
+                userType.AddMemberName("Value");
                 xamlType = userType;
                 break;
 
-            case 45:   //  TravailSession.Pages.PageDetailsActivite
-                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_45_PageDetailsActivite;
-                userType.StaticInitializer = StaticInitializer_45_PageDetailsActivite;
-                userType.SetIsLocalType();
-                xamlType = userType;
-                break;
-
-            case 46:   //  TravailSession.Pages.PageDetailsAdherent
-                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_46_PageDetailsAdherent;
-                userType.StaticInitializer = StaticInitializer_46_PageDetailsAdherent;
-                userType.SetIsLocalType();
-                xamlType = userType;
-                break;
-
-            case 47:   //  TravailSession.Pages.PageDetailsSeance
-                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_47_PageDetailsSeance;
-                userType.StaticInitializer = StaticInitializer_47_PageDetailsSeance;
-                userType.SetIsLocalType();
-                xamlType = userType;
-                break;
-
-            case 48:   //  TravailSession.Pages.PageExporter
-                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_48_PageExporter;
-                userType.StaticInitializer = StaticInitializer_48_PageExporter;
-                userType.SetIsLocalType();
-                xamlType = userType;
-                break;
-
-            case 49:   //  TravailSession.Pages.PageSeance
-                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_49_PageSeance;
-                userType.StaticInitializer = StaticInitializer_49_PageSeance;
-                userType.SetIsLocalType();
-                xamlType = userType;
-                break;
-
-            case 50:   //  TravailSession.Pages.PageStatistiques
-                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_50_PageStatistiques;
-                userType.StaticInitializer = StaticInitializer_50_PageStatistiques;
-                userType.SetIsLocalType();
-                xamlType = userType;
-                break;
-
-            case 51:   //  Microsoft.UI.Xaml.Controls.TreeViewNode
+            case 45:   //  Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings
                 userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.DependencyObject"));
-                userType.Activator = Activate_51_TreeViewNode;
-                userType.StaticInitializer = StaticInitializer_51_TreeViewNode;
+                userType.StaticInitializer = StaticInitializer_45_ProgressRingTemplateSettings;
+                userType.SetIsReturnTypeStub();
+                xamlType = userType;
+                break;
+
+            case 46:   //  TravailSession.Pages.PageCategories
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
+                userType.Activator = Activate_46_PageCategories;
+                userType.StaticInitializer = StaticInitializer_46_PageCategories;
+                userType.SetIsLocalType();
+                xamlType = userType;
+                break;
+
+            case 47:   //  TravailSession.Pages.PageDetailsActivite
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
+                userType.Activator = Activate_47_PageDetailsActivite;
+                userType.StaticInitializer = StaticInitializer_47_PageDetailsActivite;
+                userType.SetIsLocalType();
+                xamlType = userType;
+                break;
+
+            case 48:   //  TravailSession.Pages.PageDetailsAdherent
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
+                userType.Activator = Activate_48_PageDetailsAdherent;
+                userType.StaticInitializer = StaticInitializer_48_PageDetailsAdherent;
+                userType.SetIsLocalType();
+                xamlType = userType;
+                break;
+
+            case 49:   //  TravailSession.Pages.PageDetailsSeance
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
+                userType.Activator = Activate_49_PageDetailsSeance;
+                userType.StaticInitializer = StaticInitializer_49_PageDetailsSeance;
+                userType.SetIsLocalType();
+                xamlType = userType;
+                break;
+
+            case 50:   //  TravailSession.Pages.PageExporter
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
+                userType.Activator = Activate_50_PageExporter;
+                userType.StaticInitializer = StaticInitializer_50_PageExporter;
+                userType.SetIsLocalType();
+                xamlType = userType;
+                break;
+
+            case 51:   //  TravailSession.Pages.PageSeance
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
+                userType.Activator = Activate_51_PageSeance;
+                userType.StaticInitializer = StaticInitializer_51_PageSeance;
+                userType.SetIsLocalType();
+                xamlType = userType;
+                break;
+
+            case 52:   //  TravailSession.Pages.PageStatistiques
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
+                userType.Activator = Activate_52_PageStatistiques;
+                userType.StaticInitializer = StaticInitializer_52_PageStatistiques;
+                userType.SetIsLocalType();
+                xamlType = userType;
+                break;
+
+            case 53:   //  Microsoft.UI.Xaml.Controls.TreeViewNode
+                userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.DependencyObject"));
+                userType.Activator = Activate_53_TreeViewNode;
+                userType.StaticInitializer = StaticInitializer_53_TreeViewNode;
                 userType.AddMemberName("Children");
                 userType.AddMemberName("Content");
                 userType.AddMemberName("Depth");
@@ -848,15 +875,15 @@ namespace TravailSession.TravailSession_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 52:   //  System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
+            case 54:   //  System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
                 userType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType(this, typeName, type, null);
-                userType.StaticInitializer = StaticInitializer_52_IList;
-                userType.CollectionAdd = VectorAdd_52_IList;
+                userType.StaticInitializer = StaticInitializer_54_IList;
+                userType.CollectionAdd = VectorAdd_54_IList;
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 53:   //  Int32
+            case 55:   //  Int32
                 xamlType = new global::TravailSession.TravailSession_XamlTypeInfo.XamlSystemBaseType(typeName, type);
                 break;
             }
@@ -1373,52 +1400,107 @@ namespace TravailSession.TravailSession_XamlTypeInfo
             var that = (global::Microsoft.UI.Xaml.Controls.NavigationViewItemBase)instance;
             that.IsSelected = (global::System.Boolean)Value;
         }
-        private object get_49_TreeViewNode_Children(object instance)
+        private object get_49_ProgressRing_IsActive(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            return that.IsActive;
+        }
+        private void set_49_ProgressRing_IsActive(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            that.IsActive = (global::System.Boolean)Value;
+        }
+        private object get_50_ProgressRing_IsIndeterminate(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            return that.IsIndeterminate;
+        }
+        private void set_50_ProgressRing_IsIndeterminate(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            that.IsIndeterminate = (global::System.Boolean)Value;
+        }
+        private object get_51_ProgressRing_Maximum(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            return that.Maximum;
+        }
+        private void set_51_ProgressRing_Maximum(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            that.Maximum = (global::System.Double)Value;
+        }
+        private object get_52_ProgressRing_Minimum(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            return that.Minimum;
+        }
+        private void set_52_ProgressRing_Minimum(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            that.Minimum = (global::System.Double)Value;
+        }
+        private object get_53_ProgressRing_TemplateSettings(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            return that.TemplateSettings;
+        }
+        private object get_54_ProgressRing_Value(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            return that.Value;
+        }
+        private void set_54_ProgressRing_Value(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
+            that.Value = (global::System.Double)Value;
+        }
+        private object get_55_TreeViewNode_Children(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Children;
         }
-        private object get_50_TreeViewNode_Content(object instance)
+        private object get_56_TreeViewNode_Content(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Content;
         }
-        private void set_50_TreeViewNode_Content(object instance, object Value)
+        private void set_56_TreeViewNode_Content(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.Content = (global::System.Object)Value;
         }
-        private object get_51_TreeViewNode_Depth(object instance)
+        private object get_57_TreeViewNode_Depth(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Depth;
         }
-        private object get_52_TreeViewNode_HasChildren(object instance)
+        private object get_58_TreeViewNode_HasChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasChildren;
         }
-        private object get_53_TreeViewNode_HasUnrealizedChildren(object instance)
+        private object get_59_TreeViewNode_HasUnrealizedChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasUnrealizedChildren;
         }
-        private void set_53_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
+        private void set_59_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.HasUnrealizedChildren = (global::System.Boolean)Value;
         }
-        private object get_54_TreeViewNode_IsExpanded(object instance)
+        private object get_60_TreeViewNode_IsExpanded(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.IsExpanded;
         }
-        private void set_54_TreeViewNode_IsExpanded(object instance, object Value)
+        private void set_60_TreeViewNode_IsExpanded(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.IsExpanded = (global::System.Boolean)Value;
         }
-        private object get_55_TreeViewNode_Parent(object instance)
+        private object get_61_TreeViewNode_Parent(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Parent;
@@ -1774,50 +1856,91 @@ namespace TravailSession.TravailSession_XamlTypeInfo
                 xamlMember.Getter = get_48_NavigationViewItemBase_IsSelected;
                 xamlMember.Setter = set_48_NavigationViewItemBase_IsSelected;
                 break;
+            case "Microsoft.UI.Xaml.Controls.ProgressRing.IsActive":
+                userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
+                xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "IsActive", "Boolean");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_49_ProgressRing_IsActive;
+                xamlMember.Setter = set_49_ProgressRing_IsActive;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressRing.IsIndeterminate":
+                userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
+                xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "IsIndeterminate", "Boolean");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_50_ProgressRing_IsIndeterminate;
+                xamlMember.Setter = set_50_ProgressRing_IsIndeterminate;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressRing.Maximum":
+                userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
+                xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "Maximum", "Double");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_51_ProgressRing_Maximum;
+                xamlMember.Setter = set_51_ProgressRing_Maximum;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressRing.Minimum":
+                userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
+                xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "Minimum", "Double");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_52_ProgressRing_Minimum;
+                xamlMember.Setter = set_52_ProgressRing_Minimum;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressRing.TemplateSettings":
+                userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
+                xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "TemplateSettings", "Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings");
+                xamlMember.Getter = get_53_ProgressRing_TemplateSettings;
+                xamlMember.SetIsReadOnly();
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressRing.Value":
+                userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
+                xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "Value", "Double");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_54_ProgressRing_Value;
+                xamlMember.Setter = set_54_ProgressRing_Value;
+                break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Children":
                 userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "Children", "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>");
-                xamlMember.Getter = get_49_TreeViewNode_Children;
+                xamlMember.Getter = get_55_TreeViewNode_Children;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Content":
                 userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "Content", "Object");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_50_TreeViewNode_Content;
-                xamlMember.Setter = set_50_TreeViewNode_Content;
+                xamlMember.Getter = get_56_TreeViewNode_Content;
+                xamlMember.Setter = set_56_TreeViewNode_Content;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Depth":
                 userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "Depth", "Int32");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_51_TreeViewNode_Depth;
+                xamlMember.Getter = get_57_TreeViewNode_Depth;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren":
                 userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "HasChildren", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_52_TreeViewNode_HasChildren;
+                xamlMember.Getter = get_58_TreeViewNode_HasChildren;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren":
                 userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "HasUnrealizedChildren", "Boolean");
-                xamlMember.Getter = get_53_TreeViewNode_HasUnrealizedChildren;
-                xamlMember.Setter = set_53_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Getter = get_59_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Setter = set_59_TreeViewNode_HasUnrealizedChildren;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded":
                 userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "IsExpanded", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_54_TreeViewNode_IsExpanded;
-                xamlMember.Setter = set_54_TreeViewNode_IsExpanded;
+                xamlMember.Getter = get_60_TreeViewNode_IsExpanded;
+                xamlMember.Setter = set_60_TreeViewNode_IsExpanded;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Parent":
                 userType = (global::TravailSession.TravailSession_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::TravailSession.TravailSession_XamlTypeInfo.XamlMember(this, "Parent", "Microsoft.UI.Xaml.Controls.TreeViewNode");
-                xamlMember.Getter = get_55_TreeViewNode_Parent;
+                xamlMember.Getter = get_61_TreeViewNode_Parent;
                 xamlMember.SetIsReadOnly();
                 break;
             }
