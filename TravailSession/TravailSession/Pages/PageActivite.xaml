@@ -8,5 +8,84 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid />
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="8">
+            <TextBlock
+                x:Name="txtTitre"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="Ajouter une activité"
+                TextWrapping="Wrap" />
+
+            <TextBox
+                x:Name="tbxNom"
+                HorizontalAlignment="Stretch"
+                Header="Nom de l’activité"
+                MaxLength="150" />
+            <TextBlock
+                x:Name="txtErreurNom"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+
+            <ComboBox
+                x:Name="cmbxCategorie"
+                HorizontalAlignment="Stretch"
+                Header="Catégorie"
+                PlaceholderText="Choisir une catégorie" />
+            <TextBlock
+                x:Name="txtErreurCategorie"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+
+            <TextBox
+                x:Name="tbxImage"
+                HorizontalAlignment="Stretch"
+                Header="URL de l’image"
+                MaxLength="2048"
+                PlaceholderText="https://exemple.ca/image.png" />
+            <TextBlock
+                x:Name="txtErreurImage"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+
+            <NumberBox
+                x:Name="nbrCout"
+                HorizontalAlignment="Stretch"
+                AcceptsExpression="False"
+                Header="Coût d’organisation par personne ($)"
+                PlaceholderText="14,00" />
+            <TextBlock
+                x:Name="txtErreurCout"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+
+            <NumberBox
+                x:Name="nbrPrix"
+                HorizontalAlignment="Stretch"
+                AcceptsExpression="False"
+                Header="Prix de vente par personne ($)"
+                PlaceholderText="22,50" />
+            <TextBlock
+                x:Name="txtErreurPrix"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Name="txtErreur"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnEnregistrer"
+                    Background="#08675F"
+                    Click="btnEnregistrer_Click"
+                    Content="Enregistrer"
+                    Foreground="White" />
+                <Button
+                    x:Name="btnAnnuler"
+                    Click="btnAnnuler_Click"
+                    Content="Annuler" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </Page>

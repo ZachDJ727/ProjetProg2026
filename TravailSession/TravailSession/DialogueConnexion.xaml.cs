@@ -54,26 +54,26 @@ public sealed partial class DialogueConnexion : Page
                 string nom = tbxUtilisateur.Text.Trim();
                 string motDePasse = pwdbxMotDePasse.Password;
                 if (string.IsNullOrWhiteSpace(nom))
-                    txtErreurUtilisateur.Text = "Entrez le nom d’utilisateur.";
+                    txtErreurUtilisateur.Text = "Entrez le nom d’utilisateur";
                 if (string.IsNullOrWhiteSpace(motDePasse))
-                    txtErreurMotDePasse.Text = "Entrez le mot de passe.";
+                    txtErreurMotDePasse.Text = "Entrez le mot de passe";
                 if (txtErreurUtilisateur.Text != "" || txtErreurMotDePasse.Text != "")
                     return false;
 
                 if (await SingletonBD.getInstance().connecterAdmin(nom, motDePasse))
                     return true;
                 pwdbxMotDePasse.Password = "";
-                txtErreur.Text = "Le nom d’utilisateur ou le mot de passe est incorrect.";
+                txtErreur.Text = "Le nom d’utilisateur ou le mot de passe est incorrect";
             }
             else
             {
                 string numero = tbxNumero.Text.Trim();
                 if (string.IsNullOrWhiteSpace(numero))
-                    txtErreurNumero.Text = "Entrez votre numéro d’identification.";
+                    txtErreurNumero.Text = "Entrez votre numéro d’identification";
                 else if (await SingletonBD.getInstance().connecterAdherent(numero))
                     return true;
                 else
-                    txtErreurNumero.Text = "Numéro d’identification inconnu.";
+                    txtErreurNumero.Text = "Numéro d’identification inconnu";
             }
         }
         catch (Exception ex)

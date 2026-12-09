@@ -1,14 +1,118 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="TravailSession.Pages.PageDetailsActivite"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:TravailSession.Pages"
+    xmlns:classes="using:TravailSession.Classes"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:TravailSession.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="8">
 
-    </Grid>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
+                <Image
+                    x:Name="imgActivite"
+                    Width="90"
+                    Height="90" />
+                <StackPanel Grid.Column="1" Spacing="5">
+                    <TextBlock
+                        x:Name="txtTitre"
+                        FontSize="28"
+                        FontWeight="SemiBold"
+                        Text="Détails de l’activité"
+                        TextWrapping="Wrap" />
+                    <TextBlock x:Name="txtCategorie" TextWrapping="Wrap" />
+                    <TextBlock x:Name="txtPrix" TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="txtCout"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed" />
+                </StackPanel>
+            </Grid>
+            <StackPanel
+                x:Name="spGestion"
+                Orientation="Horizontal"
+                Spacing="8"
+                Visibility="Collapsed">
+                <Button
+                    x:Name="btnModifier"
+                    Click="btnModifier_Click"
+                    Content="Modifier" />
+                <Button
+                    x:Name="btnSupprimer"
+                    Click="btnSupprimer_Click"
+                    Content="Supprimer" />
+                <Button
+                    x:Name="btnAjouterSeance"
+                    Background="#08675F"
+                    Click="btnAjouterSeance_Click"
+                    Content="Ajouter une séance"
+                    Foreground="White" />
+            </StackPanel>
+            <TextBlock
+                Margin="0,10,0,0"
+                FontSize="21"
+                FontWeight="SemiBold"
+                Text="Séances" />
+            <TextBlock x:Name="txtInfo" TextWrapping="Wrap" />
+
+            <ListView
+                x:Name="lvSeances"
+                Height="200"
+                SelectionChanged="lvSeances_SelectionChanged">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="classes:Seance">
+                        <StackPanel Margin="0,6" Spacing="4">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Text="{x:Bind Horaire}"
+                                TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind TextePlaces}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <TextBlock
+                x:Name="txtErreur"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+            <Button
+                x:Name="btnInscrire"
+                Background="#08675F"
+                Click="btnInscrire_Click"
+                Content="M’inscrire à la séance sélectionnée"
+                Foreground="White"
+                Visibility="Collapsed" />
+
+            <StackPanel
+                x:Name="spNote"
+                Spacing="6"
+                Visibility="Collapsed">
+                <ComboBox
+                    x:Name="cmbxNote"
+                    Header="Mon évaluation sur 5"
+                    PlaceholderText="Choisir une note">
+                    <x:String>1</x:String>
+                    <x:String>2</x:String>
+                    <x:String>3</x:String>
+                    <x:String>4</x:String>
+                    <x:String>5</x:String>
+                </ComboBox>
+                <TextBlock
+                    x:Name="txtErreurNote"
+                    Foreground="Red"
+                    TextWrapping="Wrap" />
+                <Button
+                    x:Name="btnNoter"
+                    Background="#08675F"
+                    Click="btnNoter_Click"
+                    Content="Enregistrer ma note"
+                    Foreground="White" />
+            </StackPanel>
+            <TextBlock x:Name="txtSucces" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
 </Page>

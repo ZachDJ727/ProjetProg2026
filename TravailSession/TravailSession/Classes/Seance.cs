@@ -14,7 +14,7 @@ namespace TravailSession.Classes
         public int Capacite { get; set; }
         public int NombreInscrits { get; set; }
         public int PlacesDisponibles => Capacite - NombreInscrits;
-        public string Horaire => $"{Debut:dddd d MMMM yyyy}  de  {Debut:HH:mm} à {Fin:HH:mm}";
+        public string Horaire => $"{Debut:dddd d MMMM yyyy} de {Debut:HH:mm} à {Fin:HH:mm}";
         public string TextePlaces => $"{PlacesDisponibles} places libres sur {Capacite}";
     }
 }

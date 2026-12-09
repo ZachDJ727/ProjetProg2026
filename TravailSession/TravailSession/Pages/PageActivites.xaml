@@ -3,16 +3,110 @@
     x:Class="TravailSession.Pages.PageActivites"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:classes="using:TravailSession.Classes"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:TravailSession.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid
+        Padding="24"
+        RowDefinitions="Auto,Auto,Auto,*"
+        RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBlock
+                x:Name="txtTitre"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="Activités"
+                TextWrapping="Wrap" />
+            <Button
+                x:Name="btnAjouter"
+                Grid.Column="1"
+                Background="#08675F"
+                Click="btnAjouter_Click"
+                Content="Ajouter une activité"
+                Foreground="White"
+                Visibility="Collapsed" />
+        </Grid>
         <TextBlock
-            Margin="20"
-            FontSize="28"
-            FontWeight="Bold"
-            Text="Activités" />
+            x:Name="txtErreur"
+            Grid.Row="1"
+            Foreground="Red"
+            TextWrapping="Wrap" />
+        <ProgressRing
+            x:Name="prChargement"
+            Grid.Row="2"
+            Width="40"
+            Height="40"
+            IsActive="False"
+            Visibility="Collapsed" />
+        <TextBlock
+            x:Name="txtVide"
+            Grid.Row="3"
+            TextWrapping="Wrap" />
+        <GridView
+            x:Name="gvActivites"
+            Grid.Row="3"
+            SelectionChanged="gvActivites_SelectionChanged">
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="classes:Activite">
+                    <Border
+                        Width="244"
+                        Height="260"
+                        Margin="5"
+                        Background="White"
+                        BorderBrush="#CCDCD9"
+                        BorderThickness="1"
+                        CornerRadius="10">
+
+                        <Grid RowDefinitions="110,*">
+                            <Border Background="#E1F2EF" CornerRadius="10,10,0,0">
+                                <Image
+                                    Width="90"
+                                    Height="90"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Source="{x:Bind UrlImage}" />
+                            </Border>
+
+                            <Grid
+                                Grid.Row="1"
+                                Padding="14"
+                                RowDefinitions="Auto,*,Auto"
+                                RowSpacing="6">
+
+                                <TextBlock
+                                    FontWeight="SemiBold"
+                                    Foreground="#08675F"
+                                    Text="{x:Bind Categorie}" />
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    VerticalAlignment="Top"
+                                    FontSize="18"
+                                    FontWeight="SemiBold"
+                                    Foreground="#153E40"
+                                    Text="{x:Bind Nom}"
+                                    TextWrapping="Wrap" />
+
+                                <Grid
+                                    Grid.Row="2"
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="8">
+                                    <TextBlock Foreground="#52666A" Text="{x:Bind TexteMoyenne}" />
+
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        FontWeight="Bold"
+                                        Foreground="#153E40"
+                                        Text="{x:Bind TextePrix}" />
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
     </Grid>
 </Page>
