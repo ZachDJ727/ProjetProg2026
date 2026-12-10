@@ -113,14 +113,14 @@ public sealed partial class PageActivite : Page
         txtErreurCout.Text = "";
         if (!decimal.TryParse(texteCout, out cout) || !Regex.IsMatch(texteCout, formatMontant))
         {
-            txtErreurCout.Text = "Entrez un coût plus grand que 0";
+            txtErreurCout.Text = "Entrez un coût valide (0 ou plus)";
             valide = false;
         }
 
         txtErreurPrix.Text = "";
         if (!decimal.TryParse(textePrix, out prix) || !Regex.IsMatch(textePrix, formatMontant))
         {
-            txtErreurPrix.Text = "Entrez un prix plus grand que 0";
+            txtErreurPrix.Text = "Entrez un prix valide (0 ou plus)";
             valide = false;
         }
 

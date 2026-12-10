@@ -152,7 +152,7 @@ public sealed partial class PageCategories : Page
             {
                 XamlRoot = this.XamlRoot,
                 Title = "Supprimer une catégorie",
-                Content = "Supprimer la catégorie « " + categorie.Nom + " » ?",
+                Content = "Supprimer la catégorie " + categorie.Nom + "?",
                 PrimaryButtonText = "Supprimer",
                 CloseButtonText = "Annuler",
                 DefaultButton = ContentDialogButton.Close
@@ -189,7 +189,7 @@ public sealed partial class PageCategories : Page
             }
         }
         else
-            txtErreur.Text = "Sélectionnez une catégorie à supprimer.";
+            txtErreur.Text = "Sélectionnez une catégorie à supprimer";
     }
 
     private void btnEffacer_Click(object sender, RoutedEventArgs e)

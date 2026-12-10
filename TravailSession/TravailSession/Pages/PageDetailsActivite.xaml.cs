@@ -124,7 +124,7 @@ public sealed partial class PageDetailsActivite : Page
         {
             XamlRoot = this.XamlRoot,
             Title = "Confirmer la suppression",
-            Content = "Supprimer « " + activite.Nom + " », ses séances et ses inscriptions?",
+            Content = "Supprimer " + activite.Nom + ", ses séances et ses inscriptions?",
             PrimaryButtonText = "Supprimer",
             CloseButtonText = "Annuler",
             DefaultButton = ContentDialogButton.Close

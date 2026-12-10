@@ -43,7 +43,7 @@ namespace TravailSession
             btnDeconnexion.Visibility = bd.EstConnecte ? Visibility.Visible : Visibility.Collapsed;
             txtSession.Text = "";
             if (bd.EstAdmin)
-                txtSession.Text = "Administrateur • " + bd.Administrateur;
+                txtSession.Text = "Administrateur: " + bd.Administrateur;
             else if (bd.AdherentConnecte != null)
                 txtSession.Text = bd.AdherentConnecte.NomComplet;
 
@@ -98,7 +98,7 @@ namespace TravailSession
             ContentDialog dialog = new ContentDialog();
             dialog.XamlRoot = mainFrame.XamlRoot;
             dialog.Title = "Déconnexion";
-            dialog.Content = "Voulez-vous fermer votre session ?";
+            dialog.Content = "Voulez-vous fermer votre session?";
             dialog.PrimaryButtonText = "Déconnexion";
             dialog.CloseButtonText = "Annuler";
             dialog.DefaultButton = ContentDialogButton.Close;

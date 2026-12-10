@@ -13,6 +13,7 @@ namespace TravailSession.Classes
         private ObservableCollection<Categorie> listeCategories;
         private ObservableCollection<Activite> listeActivites;
         private ObservableCollection<Seance> listeSeances;
+        private ObservableCollection<string> listeParticipants;
 
         private static SingletonBD instance = null;
 
@@ -27,6 +28,7 @@ namespace TravailSession.Classes
             listeCategories = new ObservableCollection<Categorie>();
             listeActivites = new ObservableCollection<Activite>();
             listeSeances = new ObservableCollection<Seance>();
+            listeParticipants = new ObservableCollection<string>();
         }
 
         public static SingletonBD getInstance()
@@ -39,6 +41,7 @@ namespace TravailSession.Classes
         public ObservableCollection<Categorie> ListeCategories => listeCategories;
         public ObservableCollection<Activite> ListeActivites => listeActivites;
         public ObservableCollection<Seance> ListeSeances => listeSeances;
+        public ObservableCollection<string> ListeParticipants => listeParticipants;
 
         public void deconnecter()
         {
@@ -48,7 +51,7 @@ namespace TravailSession.Classes
 
         public async Task<bool> connecterAdmin(string nom, string motDePasse)
         {
-            if (EstConnecte || System.Text.Encoding.UTF8.GetByteCount(motDePasse) > 72)
+            if (EstConnecte)
                 return false;
 
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -77,7 +80,7 @@ namespace TravailSession.Classes
             commande.Parameters.AddWithValue("@numero", numero);
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();
-            if (!await r.ReadAsync() || EstConnecte)
+            if (!await r.ReadAsync())
                 return false;
 
             AdherentConnecte = new Adherent
@@ -246,13 +249,12 @@ namespace TravailSession.Classes
             commande.Connection = con;
             commande.CommandText = @"SELECT a.*, c.nom AS categorie,
                                    ROUND(AVG(i.note_appreciation), 2) AS moyenne
-                            FROM activite a
-                            JOIN categorie c ON a.id_categorie = c.id_categorie
-                            LEFT JOIN seance s ON s.id_activite = a.id_activite
-                            LEFT JOIN inscription i ON i.id_seance = s.id_seance
-                            GROUP BY a.id_activite, a.id_categorie, a.nom, a.url_image,
-                                     a.cout_organisation_par_client, a.prix_vente_par_client, c.nom
-                            ORDER BY a.nom";
+                                   FROM activite a
+                                   JOIN categorie c ON a.id_categorie = c.id_categorie
+                                   LEFT JOIN seance s ON s.id_activite = a.id_activite
+                                   LEFT JOIN inscription i ON i.id_seance = s.id_seance
+                                   GROUP BY a.id_activite, a.id_categorie, a.nom, a.url_image, a.cout_organisation_par_client, a.prix_vente_par_client, c.nom
+                                   ORDER BY a.nom";
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
@@ -372,13 +374,12 @@ namespace TravailSession.Classes
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
             commande.CommandText = @"SELECT s.*, a.nom, COUNT(i.id_adherent) AS inscrits
-                            FROM seance s
-                            JOIN activite a ON a.id_activite = s.id_activite
-                            LEFT JOIN inscription i ON i.id_seance = s.id_seance
-                            WHERE s.id_activite = @idActivite
-                            GROUP BY s.id_seance, s.id_activite, s.date_heure_debut,
-                                     s.date_heure_fin, s.capacite, a.nom
-                            ORDER BY s.date_heure_debut";
+                                     FROM seance s
+                                     JOIN activite a ON a.id_activite = s.id_activite
+                                     LEFT JOIN inscription i ON i.id_seance = s.id_seance
+                                     WHERE s.id_activite = @idActivite
+                                     GROUP BY s.id_seance, s.id_activite, s.date_heure_debut, s.date_heure_fin, s.capacite, a.nom
+                                     ORDER BY s.date_heure_debut";
             commande.Parameters.AddWithValue("@idActivite", idActivite);
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();
@@ -404,6 +405,36 @@ namespace TravailSession.Classes
             }
         }
 
+        public async Task chargerParticipants(int idSeance)
+        {
+            if (!EstAdmin)
+                return;
+
+            List<string> tempListe = new List<string>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"SELECT a.prenom, a.nom, a.numero_identification
+                                     FROM adherent a JOIN inscription i ON i.id_adherent = a.id_adherent
+                                     WHERE i.id_seance = @idSeance
+                                     ORDER BY a.nom, a.prenom";
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                tempListe.Add(r.GetString("prenom") + " " + r.GetString("nom"));
+            }
+
+            listeParticipants.Clear();
+            foreach (string ligne in tempListe)
+            {
+                listeParticipants.Add(ligne);
+            }
+        }
+
+
         // Inscriptions et évaluations
         public async Task<int> chercherInscription(int idActivite)
         {
@@ -414,8 +445,8 @@ namespace TravailSession.Classes
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
             commande.CommandText = @"SELECT i.id_seance FROM inscription i
-                            JOIN seance s ON s.id_seance = i.id_seance
-                            WHERE s.id_activite = @idActivite AND i.id_adherent = @id";
+                                     JOIN seance s ON s.id_seance = i.id_seance
+                                     WHERE s.id_activite = @idActivite AND i.id_adherent = @id";
             commande.Parameters.AddWithValue("@idActivite", idActivite);
             commande.Parameters.AddWithValue("@id", AdherentConnecte.Id);
             await con.OpenAsync();
@@ -436,7 +467,7 @@ namespace TravailSession.Classes
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
             commande.CommandText = @"SELECT COALESCE(note_appreciation, 0) FROM inscription
-                            WHERE id_seance = @idSeance AND id_adherent = @id";
+                                     WHERE id_seance = @idSeance AND id_adherent = @id";
             commande.Parameters.AddWithValue("@idSeance", idSeance);
             commande.Parameters.AddWithValue("@id", AdherentConnecte.Id);
             await con.OpenAsync();
@@ -457,14 +488,14 @@ namespace TravailSession.Classes
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
             commande.CommandText = @"INSERT INTO inscription (id_adherent, id_seance)
-                            SELECT @id, s.id_seance
-                            FROM seance s
-                            JOIN seance autre ON autre.id_activite = s.id_activite
-                            LEFT JOIN inscription i ON i.id_seance = autre.id_seance
-                            WHERE s.id_seance = @idSeance AND s.date_heure_debut > @maintenant
-                            GROUP BY s.id_seance, s.capacite
-                            HAVING COUNT(CASE WHEN i.id_adherent = @id THEN 1 END) = 0
-                            AND COUNT(CASE WHEN i.id_seance = s.id_seance THEN 1 END) < s.capacite";
+                                     SELECT @id, s.id_seance
+                                     FROM seance s
+                                     JOIN seance autre ON autre.id_activite = s.id_activite
+                                     LEFT JOIN inscription i ON i.id_seance = autre.id_seance
+                                     WHERE s.id_seance = @idSeance AND s.date_heure_debut > @maintenant
+                                     GROUP BY s.id_seance, s.capacite
+                                     HAVING COUNT(CASE WHEN i.id_adherent = @id THEN 1 END) = 0
+                                     AND COUNT(CASE WHEN i.id_seance = s.id_seance THEN 1 END) < s.capacite";
             commande.Parameters.AddWithValue("@id", AdherentConnecte.Id);
             commande.Parameters.AddWithValue("@idSeance", idSeance);
             commande.Parameters.AddWithValue("@maintenant", DateTime.Now);
@@ -482,7 +513,7 @@ namespace TravailSession.Classes
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
             commande.CommandText = @"UPDATE inscription SET note_appreciation = @note
-                            WHERE id_adherent = @id AND id_seance = @idSeance";
+                                     WHERE id_adherent = @id AND id_seance = @idSeance";
             commande.Parameters.AddWithValue("@note", note);
             commande.Parameters.AddWithValue("@id", AdherentConnecte.Id);
             commande.Parameters.AddWithValue("@idSeance", idSeance);

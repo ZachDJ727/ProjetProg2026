@@ -1,14 +1,97 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="TravailSession.Pages.PageSeance"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:TravailSession.Pages"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:TravailSession.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="8">
+            <TextBlock
+                x:Name="txtTitre"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="Ajouter une séance"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Name="txtActivite"
+                FontSize="18"
+                TextWrapping="Wrap" />
 
-    </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Spacing="8">
+                    <TextBlock FontWeight="SemiBold" Text="Date de début" />
+                    <CalendarDatePicker x:Name="calDebut" HorizontalAlignment="Stretch" />
+                    <TextBlock
+                        x:Name="txtErreurDebut"
+                        Foreground="Red"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock FontWeight="SemiBold" Text="Heure de début" />
+                    <TimePicker
+                        x:Name="tpHeureDebut"
+                        HorizontalAlignment="Stretch"
+                        ClockIdentifier="24HourClock" />
+                    <TextBlock
+                        x:Name="txtErreurHeureDebut"
+                        Foreground="Red"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Spacing="8">
+                    <TextBlock FontWeight="SemiBold" Text="Date de fin" />
+                    <CalendarDatePicker x:Name="calFin" HorizontalAlignment="Stretch" />
+                    <TextBlock
+                        x:Name="txtErreurFin"
+                        Foreground="Red"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock FontWeight="SemiBold" Text="Heure de fin" />
+                    <TimePicker
+                        x:Name="tpHeureFin"
+                        HorizontalAlignment="Stretch"
+                        ClockIdentifier="24HourClock" />
+                    <TextBlock
+                        x:Name="txtErreurHeureFin"
+                        Foreground="Red"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+
+            <TextBox
+                x:Name="tbxCapacite"
+                HorizontalAlignment="Stretch"
+                Header="Nombre maximal de participants"
+                MaxLength="10"
+                PlaceholderText="12" />
+            <TextBlock
+                x:Name="txtErreurCapacite"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+            <TextBlock
+                x:Name="txtErreur"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnEnregistrer"
+                    Background="#08675F"
+                    Click="btnEnregistrer_Click"
+                    Content="Enregistrer"
+                    Foreground="White" />
+                <Button
+                    x:Name="btnAnnuler"
+                    Click="btnAnnuler_Click"
+                    Content="Annuler" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </Page>
