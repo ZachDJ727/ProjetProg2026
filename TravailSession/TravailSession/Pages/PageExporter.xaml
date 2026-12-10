@@ -8,11 +8,38 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-        <TextBlock
-            Margin="20"
-            FontSize="28"
-            FontWeight="Bold"
-            Text="Exporter en CSV" />
-    </Grid>
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="8">
+            <TextBlock
+                x:Name="txtTitre"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="Exporter en CSV"
+                TextWrapping="Wrap" />
+            <TextBlock Text="Choisissez la liste à exporter, puis le dossier où enregistrer le fichier CSV" TextWrapping="Wrap" />
+
+            <StackPanel
+                x:Name="spActions"
+                Margin="0,12,0,0"
+                Spacing="12">
+                <Button
+                    x:Name="btnAdherents"
+                    Background="#08675F"
+                    Click="btnAdherents_Click"
+                    Content="Exporter les adhérents"
+                    Foreground="White" />
+                <Button
+                    x:Name="btnActivites"
+                    Background="#08675F"
+                    Click="btnActivites_Click"
+                    Content="Exporter les activités"
+                    Foreground="White" />
+            </StackPanel>
+            <TextBlock
+                x:Name="txtErreur"
+                Foreground="Red"
+                TextWrapping="Wrap" />
+            <TextBlock x:Name="txtSucces" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
 </Page>

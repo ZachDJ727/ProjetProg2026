@@ -522,8 +522,34 @@ namespace TravailSession.Classes
             return i > 0;
         }
 
+        // CSV
+        public async Task<bool> exporterActivitesCSV()
+        {
+            await chargerActivites();
 
+            var picker = new Windows.Storage.Pickers.FileSavePicker();
 
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
 
+            picker.SuggestedFileName = "Activites";
+            picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
+
+            Windows.Storage.StorageFile monFichier = await picker.PickSaveFileAsync();
+
+            if (monFichier == null)
+                return false;
+
+            string texteAEcrire = "ID;Nom;ID catégorie;Catégorie;URL image;Coût par personne;Prix par personne;Moyenne sur 5";
+
+            foreach (Activite activite in listeActivites)
+            {
+                texteAEcrire += $"\n{activite.Id};{activite.Nom};{activite.IdCategorie};" + $"{activite.Categorie};{activite.UrlImage};" + $"{activite.Cout:0.00};{activite.Prix:0.00};{activite.Moyenne}";
+            }
+
+            await Windows.Storage.FileIO.WriteTextAsync(monFichier, texteAEcrire, Windows.Storage.Streams.UnicodeEncoding.Utf8);
+
+            return true;
+        }
     }
 }
