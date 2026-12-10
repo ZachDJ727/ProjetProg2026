@@ -434,6 +434,85 @@ namespace TravailSession.Classes
             }
         }
 
+        public async Task<bool> ajouterSeance(Seance seance)
+        {
+            if (!EstAdmin)
+                return false;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"INSERT INTO seance (id_activite, date_heure_debut, date_heure_fin, capacite)
+                             VALUES (@activite, @debut, @fin, @capacite)";
+            commande.Parameters.AddWithValue("@debut", seance.Debut);
+            commande.Parameters.AddWithValue("@fin", seance.Fin);
+            commande.Parameters.AddWithValue("@capacite", seance.Capacite);
+            commande.Parameters.AddWithValue("@activite", seance.IdActivite);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                seance.Id = Convert.ToInt32(commande.LastInsertedId);
+                listeSeances.Add(seance);
+            }
+            return i > 0;
+        }
+
+        public async Task<bool> modifierSeance(Seance seance)
+        {
+            if (!EstAdmin)
+                return false;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"UPDATE seance SET date_heure_debut = @debut, date_heure_fin = @fin, capacite = @capacite
+                            WHERE id_seance = @id AND @capacite >= (SELECT COUNT(*) FROM inscription WHERE id_seance = @id)";
+            commande.Parameters.AddWithValue("@debut", seance.Debut);
+            commande.Parameters.AddWithValue("@fin", seance.Fin);
+            commande.Parameters.AddWithValue("@capacite", seance.Capacite);
+            commande.Parameters.AddWithValue("@id", seance.Id);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Seance ancien = listeSeances.FirstOrDefault(x => x.Id == seance.Id);
+                if (ancien != null)
+                {
+                    int index = listeSeances.IndexOf(ancien);
+                    seance.NombreInscrits = ancien.NombreInscrits;
+                    listeSeances[index] = seance;
+                }
+            }
+            return i > 0;
+        }
+
+        public async Task<bool> supprimerSeance(int id)
+        {
+            if (!EstAdmin)
+                return false;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "DELETE FROM seance WHERE id_seance = @id";
+            commande.Parameters.AddWithValue("@id", id);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Seance seance = listeSeances.FirstOrDefault(x => x.Id == id);
+                if (seance != null)
+                {
+                    listeSeances.Remove(seance);
+                }
+            }
+            return i > 0;
+        }
+
 
         // Inscriptions et évaluations
         public async Task<int> chercherInscription(int idActivite)

@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -58,13 +59,121 @@ public sealed partial class PageSeance : Page
         }
     }
 
-    private void btnEnregistrer_Click(object sender, RoutedEventArgs e)
+    private async void btnEnregistrer_Click(object sender, RoutedEventArgs e)
     {
+        if (!SingletonBD.getInstance().EstAdmin)
+            return;
 
+        txtErreur.Text = "";
+        bool valide = true;
+        int capacite;
+        DateTimeOffset? dateDebut = calDebut.Date;
+        DateTimeOffset? dateFin = calFin.Date;
+        TimeSpan? heureDebut = tpHeureDebut.SelectedTime;
+        TimeSpan? heureFin = tpHeureFin.SelectedTime;
+
+        txtErreurDebut.Text = "";
+        if (!dateDebut.HasValue)
+        {
+            txtErreurDebut.Text = "Choisissez la date de début";
+            valide = false;
+        }
+
+        txtErreurHeureDebut.Text = "";
+        if (!heureDebut.HasValue)
+        {
+            txtErreurHeureDebut.Text = "Choisissez l'heure de début";
+            valide = false;
+        }
+
+        txtErreurFin.Text = "";
+        if (!dateFin.HasValue)
+        {
+            txtErreurFin.Text = "Choisissez la date de fin";
+            valide = false;
+        }
+
+        txtErreurHeureFin.Text = "";
+        if (!heureFin.HasValue)
+        {
+            txtErreurHeureFin.Text = "Choisissez l’heure de fin";
+            valide = false;
+        }
+
+        txtErreurCapacite.Text = "";
+        if (!int.TryParse(tbxCapacite.Text, out capacite) || capacite < 1)
+        {
+            txtErreurCapacite.Text = "Entrez un nombre entier supérieur à zéro";
+            valide = false;
+        }
+        else if (capacite < nombreInscrits)
+        {
+            txtErreurCapacite.Text = "Il y a déjà " + nombreInscrits + " personnes inscrites";
+            valide = false;
+        }
+
+        if (dateDebut.HasValue && heureDebut.HasValue && dateFin.HasValue && heureFin.HasValue)
+        {
+            DateTime debut = dateDebut.Value.Date + heureDebut.Value;
+            DateTime fin = dateFin.Value.Date + heureFin.Value;
+            if (fin <= debut)
+            {
+                txtErreurHeureFin.Text = "La fin doit être après le début";
+                valide = false;
+            }
+            if (idSeance == 0 && debut <= DateTime.Now)
+            {
+                if (debut.Date == DateTime.Today)
+                    txtErreurHeureDebut.Text = "Choisissez une heure à venir";
+                else
+                    txtErreurDebut.Text = "Choisissez une date à venir";
+                valide = false;
+            }
+        }
+
+        if (!valide)
+            return;
+
+        GestionFenetre.FenetrePrincipale.activerNavigation(false);
+        try
+        {
+            Seance seance = new Seance
+            {
+                Id = idSeance,
+                IdActivite = idActivite,
+                NomActivite = txtActivite.Text,
+                Debut = dateDebut.Value.Date + heureDebut.Value,
+                Fin = dateFin.Value.Date + heureFin.Value,
+                Capacite = capacite
+            };
+
+            bool succes;
+            if (idSeance == 0)
+                succes = await SingletonBD.getInstance().ajouterSeance(seance);
+            else
+                succes = await SingletonBD.getInstance().modifierSeance(seance);
+
+            if (!succes)
+            {
+                txtErreurCapacite.Text = "Vérifiez la capacité et si la séance existe toujours";
+                return;
+            }
+            if (this.Frame.CanGoBack)
+                this.Frame.GoBack();
+        }
+        catch (MySqlException)
+        {
+            txtErreur.Text = "Impossible d’enregistrer cette séance";
+        }
+        finally
+        {
+            GestionFenetre.FenetrePrincipale.activerNavigation(true);
+        }
     }
 
     private void btnAnnuler_Click(object sender, RoutedEventArgs e)
     {
-
+        if (this.Frame.CanGoBack)
+            this.Frame.GoBack();
     }
 }

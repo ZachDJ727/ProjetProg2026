@@ -73,11 +73,44 @@ public sealed partial class PageDetailsSeance : Page
 
     private void btnModifier_Click(object sender, RoutedEventArgs e)
     {
-
+        if (seance != null && SingletonBD.getInstance().EstAdmin)
+            this.Frame.Navigate(typeof(PageSeance), seance);
     }
 
-    private void btnSupprimer_Click(object sender, RoutedEventArgs e)
+    private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
     {
+        if (seance == null || !SingletonBD.getInstance().EstAdmin)
+            return;
 
+        ContentDialog dialog = new ContentDialog
+        {
+            XamlRoot = this.XamlRoot,
+            Title = "Confirmer la suppression",
+            Content = "Supprimer la séance du " + seance.Horaire + " et ses inscriptions?",
+            PrimaryButtonText = "Supprimer",
+            CloseButtonText = "Annuler",
+            DefaultButton = ContentDialogButton.Close
+        };
+        ContentDialogResult resultat = await dialog.ShowAsync();
+        if (resultat != ContentDialogResult.Primary)
+            return;
+
+        txtErreur.Text = "";
+        GestionFenetre.FenetrePrincipale.activerNavigation(false);
+        try
+        {
+            if (await SingletonBD.getInstance().supprimerSeance(seance.Id))
+                this.Frame.GoBack();
+            else
+                txtErreur.Text = "Cet élément a déjà été supprimé";
+        }
+        catch (MySqlException)
+        {
+            txtErreur.Text = "Impossible de supprimer cette séance";
+        }
+        finally
+        {
+            GestionFenetre.FenetrePrincipale.activerNavigation(true);
+        }
     }
 }
